@@ -1,7 +1,7 @@
 # 🎬 Cinema Classic React
 
 A **real-time cinema booking system** built with React and Firebase.
-This project is inspired by production-level movie ticket platforms, focusing on **real-time synchronization, concurrency control, and time-based reservation systems**.
+A cinema booking system built with React and Firebase featuring **real-time seat synchronization, reservation timers, and conflict prevention**.
 
 ---
 
@@ -30,17 +30,17 @@ This project is inspired by production-level movie ticket platforms, focusing on
 
 ## 🏗 Architecture Overview
 
-The application follows a modular and scalable structure:
+The project is organized into separate layers to keep the code easier to maintain and scale:
 
 * **Pages** → Route-level views (BuyTicket, MovieDetails, Login)
 * **Components** → Reusable UI elements (Navbar, SeatSelectorModal)
-* **Hooks** → Encapsulated business logic (useSeatsReservation, useReservationTimer)
+* **Hooks** → Shared logic extracted into custom hooks (useSeatsReservation, useReservationTimer)
 * **Services** → Firestore interactions and transactional logic
 * **Utils** → Pure helper functions (date formatting, validation)
 * **Context** → Global state management (authentication)
 
 This separation ensures:
-* Clear responsibility boundaries
+* Cleaner separation of responsibilities
 * Easier maintenance and scaling
 * Improved testability and reusability
 
@@ -62,11 +62,11 @@ This separation ensures:
 * Real-time countdown timer for reservations
 * Automatic seat release on expiration
 * Disabled past showtimes
-* Accurate time-based UI logic (date + time combined)
+* Correct showtime handling using combined date and time values
 
 ---
 
-### 🎨 Modern UI / UX
+### 🎨 Interface & User Experience
 
 * Dark cinema-style theme
 * Responsive layout
@@ -80,17 +80,17 @@ This separation ensures:
 
 ### ⚡ Concurrency Control
 
-Handled multiple users attempting to reserve the same seats using **Firestore transactions**, ensuring data consistency and preventing race conditions.
+Handled multiple users attempting to reserve the same seats using **Firestore transactions** to prevent users from reserving the same seats at the same time.
 
 ---
 
 ### ⏳ Reservation Expiration System
 
-Implemented a timed reservation mechanism:
+Implemented a temporary reservation system:
 
 * Seats are locked for 5 minutes
 * Automatically released if not purchased
-* Prevents stale reservations and improves availability
+* Prevents old reservations from blocking other users
 
 ---
 
@@ -99,40 +99,44 @@ Implemented a timed reservation mechanism:
 Used Firestore `onSnapshot` listeners to:
 
 * Sync seat availability across users
-* Update countdown timers in real time
-* Reflect live reservation changes instantly
+* Update reservation timers in real time
+* Reflect seat changes instantly between sessions
 
 ---
 
 ### 🧮 Time-Based Ticket Logic
 
-Solved edge cases for same-day bookings:
+Handled edge cases for same-day bookings:
 
-* Combined **date + showtime** instead of just date
-* Ensured correct classification (upcoming vs past)
-* Added “Starting Soon” detection (≤ 30 min)
+* Combined **date + showtime** instead of only the date
+* Correctly classified tickets as upcoming or past
+* Added a “Starting Soon” state for movies starting within 30 minutes
 
 ---
 
 ### 🕒 Robust Timezone & Date Handling
 
-Solved a critical bug where same-day showtimes were incorrectly marked as "past" due to browser timezone offsets:
+Solved a timezone issue where same-day showtimes were sometimes marked as "past" because of browser UTC date parsing.
 
-* **The Challenge:** Standard ISO strings (e.g., `YYYY-MM-DD`) are often interpreted as UTC by browsers. For users in timezones like GMT-6, a movie for "today" was being treated as "yesterday", breaking the Firebase real-time listener for current showtimes.
-* **The Solution:** Refactored the `isPastTime` utility and modal logic to use component-based date constructors (`new Date(year, month, day)`). This bypassed UTC auto-conversions, ensuring consistent local-time comparisons.
-* **Impact:** Guaranteed 100% accuracy for same-day bookings and stable real-time seat synchronization regardless of the user's geographical location.
+* **The Problem:** Dates formatted as `YYYY-MM-DD` can be interpreted as UTC by browsers. In timezones like GMT-6, a movie scheduled for "today" could appear as "yesterday", causing incorrect showtime filtering and listener behavior.
+
+* **The Fix:** Updated the `isPastTime` utility and related modal logic to use local date constructors (`new Date(year, month, day)`) instead of relying on automatic ISO parsing.
+
+* **Result:** Same-day showtimes are now handled correctly across different timezones, keeping reservations and real-time updates consistent.
 
 ---
 
 ### 🛠 Architecture Optimization: Dynamic Routing
 
-* **DRY Principle**: Consolidated 7 static pages into 1 reusable component template.
-* **Code Reduction**: Reduced UI code footprint by 85% through logic centralization.
-* **Data-Driven UI**: Decoupled content from logic using a configuration object for:
-  * Daily Banners (custom themes per day)
-  * Thematic Descriptions (e.g., "Lunes de Cine Latino")
-  * Movie Rotations (dynamic ID mapping)
-* **Dynamic Hooks**: Integrated useParams to switch content instantly via URL state (e.g., /semanal/lunes).
+Refactored multiple static pages into a reusable dynamic page system.
+
+* Replaced 7 separate pages with a shared component template
+* Reduced duplicated UI and routing logic
+* Used configuration objects to manage:
+  * Daily banners
+  * Custom descriptions for themed days
+  * Movie selection per route
+* Used `useParams` to load content dynamically from the URL (e.g. `/semanal/lunes`)
 
 ---
 
@@ -149,30 +153,29 @@ Solved a critical bug where same-day showtimes were incorrectly marked as "past"
 ---
 
 ## 📸 Key System Behaviors
-**These animations demonstrate the core real-time and transactional logic of the application:**
+**These animations show some of the main real-time features of the application:**
 
 ## ⭐ Highlight Feature
 
 ## ⚡ Real-Time Seat Synchronization
 
-> Demonstrates concurrent users interacting with the same showtime.
-> Seat reservations are instantly reflected across sessions using Firestore real-time listeners.
+> Multiple users interacting with the same showtime.
+> Seat reservations update instantly across sessions using Firestore listeners.
 
 ![Real-time](./assets/gifs/real-time-seat-lock.gif)
 
 
 ## ⏳ Reservation Expiration System
 
-> Seats are temporarily locked and automatically released after a timeout.
-> Prevents stale reservations and ensures availability for other users.
+> Seats are temporarily locked and automatically released after the timer expires.
+> This prevents inactive reservations from blocking other users.
 
 ![Timer](./assets/gifs/reservation-timer.gif)
 
 
 ## 🎟 Complete Booking Experience
 
-> End-to-end ticket purchase experience:
-> selection → reservation → confirmation → QR-based ticket generation.
+> Full booking flow from seat selection to ticket confirmation and QR generation.
 
 ![Booking Flow](./assets/gifs/booking-flow.gif)
 
@@ -185,16 +188,16 @@ Implemented unit testing using Jest and React Testing Library.
 ### Tested Features
 * Seat reservation hooks
 * Reservation expiration timers
-* Date/time utility logic
-* Reservation state transitions
+* Date and time utility functions
+* Reservation state changes
 * Timer countdown behavior
 * Cleanup and subscription handling
 
 ### Testing Techniques
-* Fake timers for deterministic countdown testing
+* Fake timers for countdown testing
 * Firebase service mocking
 * Hook testing with React Testing Library
-* Timezone-related edge case validation
+* Timezone edge case validation
 
 ---
 
@@ -209,11 +212,16 @@ Implemented unit testing using Jest and React Testing Library.
 
 ## 💡 What This Project Demonstrates
 
-* Real-time systems with Firebase
-* Handling concurrency in frontend applications
-* UX design for interactive booking flows
-* State management across complex user flows
-* Building production-like features without a backend server
+* Real-time updates with Firebase Firestore
+* Multi-user seat reservation handling
+* Firestore transactions to prevent double booking
+* Time-based reservation and expiration logic
+* Handling timezone-related date edge cases
+* State management across complex booking flows
+* Reusable architecture using hooks, services, and utilities
+* Real-time synchronization between multiple sessions
+* Testing with Jest and React Testing Library
+* UX design for interactive booking experiences
 
 ---
 
@@ -251,8 +259,7 @@ VITE_FIREBASE_APP_ID=...
 
 ## ⭐ Final Note
 
-This project goes beyond a basic CRUD app — it focuses on **real-world challenges like concurrency, timing, and user experience**, making it a strong foundation for scalable applications.
-
+This project focuses on real-time seat reservations, synchronization between users, and time-based booking logic using React and Firebase.
 
 ## 📄 License
 

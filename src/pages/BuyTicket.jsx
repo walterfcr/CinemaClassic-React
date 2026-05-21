@@ -54,7 +54,7 @@ const BuyTicket = () => {
 
 
 
-  // AUTO FILL
+  // Auto-fill user data
   useEffect(() => {
     if (user && userData) {
       setForm((prev) => ({
@@ -65,7 +65,7 @@ const BuyTicket = () => {
     }
   }, [user, userData]);
 
-  // FECHAS
+  // Available dates
   const availableDates = useMemo(() => {
     if (!movie) return [];
 
@@ -108,7 +108,7 @@ const BuyTicket = () => {
   }, [availableDates]);
 
   useEffect(() => {
-    // Solo ejecutar si tenemos fecha y tanda
+    // Only run if date and showtime exist
     if (form.date && form.tanda) {
       if (isPastTime(form.date, form.tanda)) {
         if (selectedSeats.length === 0 && !reserved) {
@@ -128,7 +128,7 @@ const timeLeft = useReservationTimer({
 });
 
         useEffect(() => {
-      if (submitted) return; // 🛑 CRITICAL FIX
+      if (submitted) return; // Prevent timer release after successful purchase
 
       if (timeLeft === 0 && reserved) {
         setErrorMsg("⏳ Tu reserva expiró");
@@ -329,7 +329,7 @@ const timeLeft = useReservationTimer({
                   type="button"
                   className="buyticket-btn"
                    onClick={() => {
-                    setErrorMsg("");   // 🔥 clear old error
+                    setErrorMsg(""); 
                     setShowSeats(true);
                   }}
                   disabled={!form.cinema || !form.date || !form.tanda}
