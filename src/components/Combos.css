@@ -8,7 +8,7 @@
 
   background: var(--bg-card);
   border-radius: 16px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
 }
 
 .columna {
@@ -53,10 +53,6 @@ h4 {
   color: var(--highlight);
 }
 
-/* ========================= */
-/* 🔥 SWEET ALERT DARK THEME */
-/* ========================= */
-
 .custom-swal {
   background: var(--bg-card) !important;
   color: #fff !important;
@@ -64,7 +60,6 @@ h4 {
   padding: 20px;
 }
 
-/* FORCE TEXT WHITE */
 .custom-swal-text {
   color: #fff !important;
 }
@@ -73,24 +68,20 @@ h4 {
   color: #fff !important;
 }
 
-/* TITLE */
 .custom-swal-title {
   color: #fff !important;
 }
 
-/* PRICE */
 .swal-price {
   color: var(--highlight) !important;
   font-size: 1.8rem;
   margin-top: 10px;
 }
 
-/* TEXT */
 .swal-text {
   margin: 5px 0;
 }
 
-/* BUTTON */
 .swal2-confirm {
   background: var(--primary) !important;
   border-radius: 8px !important;
@@ -101,20 +92,14 @@ h4 {
   background: var(--primary-hover) !important;
 }
 
-/* IMAGE */
 .swal2-image {
   border-radius: 12px;
 }
 
-/* BACKDROP */
 .swal2-container {
   background: rgba(0, 0, 0, 0.85) !important;
   backdrop-filter: blur(4px);
 }
-
-/* ========================= */
-/* RESPONSIVE */
-/* ========================= */
 
 @media (max-width: 768px) {
   .comboColumns {

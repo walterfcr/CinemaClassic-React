@@ -1,4 +1,3 @@
-/* Auth Pages Styles */
 .auth-page {
   min-height: 80vh;
   display: flex;
@@ -56,7 +55,9 @@
   border: 2px solid #e0e0e0;
   border-radius: 8px;
   font-size: 1rem;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
   outline: none;
 }
 
@@ -84,8 +85,6 @@
   text-align: center;
 }
 
-
-
 .auth-btn {
   padding: 1rem;
   background: var(--main-color);
@@ -95,7 +94,9 @@
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.2s, transform 0.1s;
+  transition:
+    background 0.2s,
+    transform 0.1s;
   margin-top: 0.5rem;
 }
 
@@ -144,7 +145,6 @@
   width: auto;
 }
 
-/* Password strength indicator */
 .password-strength {
   display: flex;
   gap: 4px;
@@ -171,7 +171,6 @@
   background: #28a745;
 }
 
-/* Loading spinner */
 .auth-btn .spinner {
   display: inline-block;
   width: 18px;
@@ -190,7 +189,6 @@
   }
 }
 
-/* Responsive */
 @media (max-width: 480px) {
   .auth-container {
     padding: 1.5rem;

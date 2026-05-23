@@ -1,4 +1,3 @@
-/* My Tickets Page */
 .mytickets-page {
   min-height: 100vh;
   padding: 2rem 1rem 4rem;
@@ -23,7 +22,6 @@
   color: var(--text-secondary);
 }
 
-/* Loading State */
 .mytickets-loading {
   display: flex;
   flex-direction: column;
@@ -49,7 +47,6 @@
   }
 }
 
-/* Error State */
 .mytickets-error {
   background: rgba(220, 53, 69, 0.2);
   color: #ff6b6b;
@@ -59,7 +56,6 @@
   margin-bottom: 2rem;
 }
 
-/* Empty State */
 .mytickets-empty {
   text-align: center;
   padding: 4rem 2rem;
@@ -99,7 +95,6 @@
   transform: translateY(-2px);
 }
 
-/* Sections */
 .tickets-section {
   margin-bottom: 3rem;
 }
@@ -117,27 +112,25 @@
   font-size: 1.2rem;
 }
 
-/* Tickets Grid */
 .tickets-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
   gap: 1.5rem;
 }
 
-/* Ticket Card */
 .ticket-card {
   background: var(--bg-card);
   border-radius: 12px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  border: 1px solid rgba(255,255,255,0.05);
+  border: 1px solid rgba(255, 255, 255, 0.05);
   transition: all 0.25s ease;
 }
 
 .ticket-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
 }
 
 .ticket-card.past {
@@ -148,11 +141,10 @@
   opacity: 1;
 }
 
-
 .ticket-image img {
   width: 100%;
   max-height: 320px;
-  object-fit: contain; /* 👈 prevents cropping */
+  object-fit: contain;
   background: #000;
 }
 
@@ -212,7 +204,7 @@
 .ticket-footer {
   margin-top: auto;
   padding-top: 10px;
-  border-top: 1px solid rgba(255,255,255,0.05);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
   display: flex;
   justify-content: space-between;
   font-size: 0.85rem;
@@ -232,7 +224,6 @@
   box-shadow: 0 0 20px rgba(229, 9, 20, 0.15);
 }
 
-/* Responsive */
 @media (max-width: 768px) {
   .mytickets-header h1 {
     font-size: 2rem;
@@ -266,13 +257,11 @@
 }
 
 @media (max-width: 480px) {
-
   .ticket-card {
     flex-direction: column;
     padding: 0.8rem;
   }
 
-  /* 🔥 TOP SECTION (poster + info side by side) */
   .ticket-top {
     display: flex;
     gap: 12px;
@@ -284,7 +273,7 @@
   }
 
   .ticket-image img {
-    width: 100px;   /* 👈 smaller, cleaner */
+    width: 100px;
     border-radius: 6px;
   }
 
@@ -308,7 +297,6 @@
     font-size: 0.8rem;
   }
 
-  /* 🔥 QR inline with content */
   .ticket-qr {
     margin-top: 8px;
     justify-content: left !important;
@@ -319,7 +307,6 @@
     height: 60px;
   }
 
-  /* 🔥 FOOTER */
   .ticket-footer {
     margin-top: 10px;
     padding-top: 8px;
@@ -337,7 +324,6 @@
   }
 }
 
-/* QR */
 .ticket-qr {
   display: flex;
   justify-content: center;
@@ -355,25 +341,25 @@
 .ticket-badge {
   position: absolute;
   top: 8px;
-  right: 8px; /* 🔥 move to right like your old one */
+  right: 8px;
 
-  background: #ff2e63; /* keep your red tone */
+  background: #ff2e63;
   color: #fff;
 
   font-size: 11px;
   font-weight: 600;
 
-  padding: 4px 8px;   /* 🔥 smaller */
-  border-radius: 6px; /* 🔥 not pill, more tag-like */
+  padding: 4px 8px;
+  border-radius: 6px;
 
-  display: inline-block; /* 🔥 IMPORTANT (fix stretch issue) */
+  display: inline-block;
 
   line-height: 1;
   white-space: nowrap;
 
-  box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
   letter-spacing: 0.5px;
-text-transform: uppercase;
+  text-transform: uppercase;
 }
 
 .ticket-badge.upcoming {
@@ -390,7 +376,16 @@ text-transform: uppercase;
 }
 
 @keyframes pulse {
-  0% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.05); opacity: 0.8; }
-  100% { transform: scale(1); opacity: 1; }
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
 }

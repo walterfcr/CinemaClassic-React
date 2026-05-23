@@ -1,43 +1,40 @@
 .containerMovie {
-  margin:100px 0 0 ;
+  margin: 100px 0 0;
   position: relative;
   display: flex;
-  flex-wrap: wrap;         /* Permite que los elementos se acomoden en varias filas si es necesario */
-  gap: 20px;              /* Espacio entre las columnas */
-  justify-content: space-between; /* Distribuye los elementos con espacio entre ellos */
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: space-between;
   flex: 1;
   overflow-y: auto;
-  
-  }
-  
-  
-  .columnaMovie {
-  flex: 1 1 30%;           /* Los elementos ocuparán un 30% del ancho disponible */
-  min-width: 250px;        /* El tamaño mínimo de cada columna será de 250px */
-  max-width: 33%;          /* El tamaño máximo de cada columna será de un 33% del contenedor */
-  display: block;
-  }
-
-  .cast-section {
-  flex: 1.3; /* 👈 make it wider than others */
-  padding-left: 20px;
-  border-left: 1px solid rgba(255,255,255,0.08);
 }
-  
-  
-  .columnaMovie img {
+
+.columnaMovie {
+  flex: 1 1 30%;
+  min-width: 250px;
+  max-width: 33%;
+  display: block;
+}
+
+.cast-section {
+  flex: 1.3;
+  padding-left: 20px;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.columnaMovie img {
   max-width: 250px;
   margin: 0 auto;
   border-radius: 12px;
-  }
-  
- .contenedorReparto {
+}
+
+.contenedorReparto {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 18px;
 }
-  
-  .columnaReparto {
+
+.columnaReparto {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -46,26 +43,27 @@
   gap: 8px;
   text-align: center;
 }
-  
-  .columnaReparto img {
+
+.columnaReparto img {
   width: 80px;
   height: 100px;
   object-fit: cover;
   border-radius: 8px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .columnaReparto:hover img {
   transform: translateY(-4px);
-  box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
 }
-  
-  .columnaReparto h2 {
-  font-weight: lighter;
 
-  }
-  
-  .cast-section {
+.columnaReparto h2 {
+  font-weight: lighter;
+}
+
+.cast-section {
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -75,7 +73,7 @@
   text-align: left;
 }
 
-  .columnaReparto h4 {
+.columnaReparto h4 {
   color: var(--text-muted);
   font-size: 0.8rem;
   font-weight: 400;
@@ -93,59 +91,56 @@
   color: var(--text-main);
 }
 
-  .modal-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.8) !important;
-    backdrop-filter: blur(3px);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 999;
-    animation: fadeIn 0.3s ease-in-out;
-  }
-  
-  .modal-content {
-    background: var(--bg-card);
-    color: var(--text-main);
-    padding: 50px !important;
-    border-radius: 1rem;
-    max-width: 70%;
-    max-height: 80%;
-    overflow-y: auto;
-    position: relative;
-    animation: slideUp 0.4s ease-out;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
-    display: flex;
-    flex-direction: column;
-  }
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8) !important;
+  backdrop-filter: blur(3px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  animation: fadeIn 0.3s ease-in-out;
+}
 
-  .modal-content h1 {
-    margin-top: 0;
-    margin-bottom: 0.5rem; /* Or any value you prefer */
-    
-  }
+.modal-content {
+  background: var(--bg-card);
+  color: var(--text-main);
+  padding: 50px !important;
+  border-radius: 1rem;
+  max-width: 70%;
+  max-height: 80%;
+  overflow-y: auto;
+  position: relative;
+  animation: slideUp 0.4s ease-out;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+}
 
-  .modal-footer {
+.modal-content h1 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+}
+
+.modal-footer {
   margin-top: 30px;
   padding-top: 15px;
-  border-top: 1px solid rgba(255,255,255,0.1);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
 
   display: flex;
   justify-content: flex-end;
   gap: 10px;
-    background: var(--bg-card); /* prevents transparency issues */
-
+  background: var(--bg-card);
 }
 
-/* secondary */
 .btnSecondaryDetail {
   background: transparent;
   border: 1px solid #ccc;
-  font-family: 'Poppins', sans-serif;
+  font-family: "Poppins", sans-serif;
   font-weight: 500;
   color: white;
   padding: 10px 20px;
@@ -154,10 +149,9 @@
   transition: all 0.3s ease;
 }
 
-/* primary */
 .btnPrimary {
   background-color: var(--primary);
-  font-family: 'Poppins', sans-serif;
+  font-family: "Poppins", sans-serif;
   font-weight: 600;
   border: none;
   color: white;
@@ -191,16 +185,14 @@
   color: var(--text-secondary);
 }
 
-
 .info p:last-child {
-  margin-top: 10px; /* give synopsis breathing room */
+  margin-top: 10px;
 }
 
 .info p strong,
 .info p span.value-strong {
-  color: var(--text-main); /* highlight important ones */
+  color: var(--text-main);
 }
-
 
 @media (max-width: 800px) {
   .containerMovie {
@@ -212,152 +204,152 @@
 
   .columnaMovie {
     flex: 1 1 100%;
-    max-width: 100%;   /* 👈 important */
+    max-width: 100%;
     width: 100%;
   }
 
   .contenedorReparto {
-    grid-template-columns: repeat(2, 1fr); /* keep cast nice on mobile */
+    grid-template-columns: repeat(2, 1fr);
   }
 
-    .bannerMovie {
-  display: none !important;
+  .bannerMovie {
+    display: none !important;
   }
 }
 
 @media (max-width: 480px) {
   .columnaReparto h4 {
-  font-size: 0.7rem !important;
+    font-size: 0.7rem !important;
   }
 
   h1 {
-    font-size:1.4rem  !important;
+    font-size: 1.4rem !important;
   }
 
   h2 {
-    font-size:1.2rem  !important;
+    font-size: 1.2rem !important;
   }
-
 }
 
-@media screen and (min-width: 376px) and (max-width: 480px){
-
-  .modal-content h1  {
-    font-size:1.2rem !important;;
-  }
-
-    .modal-content {
-    max-width: 90% !important;
-  }
-
-  .btnSecondaryDetail {
-  padding: 5px 10px !important;
-  border-radius: 8px;
-  }
-
-  .btnPrimary {
-    padding: 5px 10px;
-  }
-
-}
-
-@media screen and (min-width: 320px) and (max-width: 375px){
-
+@media screen and (min-width: 376px) and (max-width: 480px) {
   .modal-content h1 {
-    font-size:1rem !important;;
+    font-size: 1.2rem !important;
   }
-  
+
   .modal-content {
     max-width: 90% !important;
   }
 
   .btnSecondaryDetail {
-  padding: 5px 10px !important;
-  font-size: 0.6rem;
+    padding: 5px 10px !important;
+    border-radius: 8px;
+  }
+
+  .btnPrimary {
+    padding: 5px 10px;
+  }
+}
+
+@media screen and (min-width: 320px) and (max-width: 375px) {
+  .modal-content h1 {
+    font-size: 1rem !important;
+  }
+
+  .modal-content {
+    max-width: 90% !important;
+  }
+
+  .btnSecondaryDetail {
+    padding: 5px 10px !important;
+    font-size: 0.6rem;
   }
 
   .btnPrimary {
     padding: 5px 10px;
     font-size: 0.6rem;
   }
-
 }
 
-  
-  .close-button {
-    position: absolute;
-    top: 1rem;
-    right: 1rem;
-    font-size: 1.2rem;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    color: var(--complementary-color) !important;
-  }
+.close-button {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  font-size: 1.2rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--complementary-color) !important;
+}
 
-  .close-button:hover {
+.close-button:hover {
   color: #cf6e1a;
   transform: scale(1.1);
 }
-  
-  @keyframes fadeIn {
-    from { opacity: 0 }
-    to { opacity: 1 }
-  }
-  
-  @keyframes slideUp {
-    from { transform: translateY(50px); opacity: 0 }
-    to { transform: translateY(0); opacity: 1 }
-  }
 
-  .trailer-modal-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.85);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 10000;
+@keyframes fadeIn {
+  from {
+    opacity: 0;
   }
-  
-  .trailer-modal-content {
-    position: relative; 
-    width: 90%;
-    max-width: 800px;
-    background-color: #000;
-    padding: 20px;
-    border-radius: 8px;
+  to {
+    opacity: 1;
   }
-  
-  .video-wrapper {
-    position: relative;
-    padding-bottom: 56.25%; /* 16:9 */
-    height: 0;
-    overflow: hidden;
-  }
-  
-  .video-wrapper iframe {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-  }
-  
-  .close-button {
-    position: absolute;
-    top: 10px;
-    right: 15px;
-    font-size: 28px;
-    color: white;
-    background: none;
-    border: none;
-    cursor: pointer;
-  }
+}
 
+@keyframes slideUp {
+  from {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
 
-    
-    
+.trailer-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+}
+
+.trailer-modal-content {
+  position: relative;
+  width: 90%;
+  max-width: 800px;
+  background-color: #000;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.video-wrapper {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+}
+
+.video-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.close-button {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 28px;
+  color: white;
+  background: none;
+  border: none;
+  cursor: pointer;
+}

@@ -1,19 +1,18 @@
 .hero-modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.7);
+  background: rgba(0, 0, 0, 0.7);
   display: flex;
-  justify-content: center;   /* 👈 horizontal center */
+  justify-content: center;
   align-items: flex-start;
   padding-top: 8%;
   backdrop-filter: blur(6px);
   z-index: 9999;
- 
 }
 
 .hero-modal {
-   background: rgba(70, 16, 16, 0.3) !important; /* Fondo oscuro sutil */
-   box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+  background: rgba(70, 16, 16, 0.3) !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
   border-left: 7px solid var(--complementary-color);
   padding: 2rem;
   border-radius: 10px;
@@ -52,12 +51,12 @@
 }
 
 .hero-modal option {
-  color: black;           
+  color: black;
   background: white;
 }
 
 .hero-modal input[type="date"]::-webkit-calendar-picker-indicator {
-  filter: invert(1); /* 👈 turns it white */
+  filter: invert(1);
   cursor: pointer;
 }
 

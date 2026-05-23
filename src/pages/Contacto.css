@@ -1,12 +1,8 @@
-/* ========================= */
-/* WRAPPER */
-/* ========================= */
-
 .contactoWrap {
   min-height: 100vh;
   display: flex;
   justify-content: center;
-  align-items: flex-start; /* 👈 instead of center */
+  align-items: flex-start;
   padding: 4rem 0;
 }
 
@@ -16,12 +12,8 @@
   background: var(--bg-card);
   padding: 2rem;
   border-radius: 16px;
-  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
 }
-
-/* ========================= */
-/* TITLE */
-/* ========================= */
 
 .tituloSeccion5 {
   text-align: center;
@@ -29,10 +21,6 @@
   margin-bottom: 2rem;
   color: var(--text-main);
 }
-
-/* ========================= */
-/* FORM LAYOUT */
-/* ========================= */
 
 .formRow {
   display: flex;
@@ -44,16 +32,11 @@
   flex: 1;
 }
 
-/* Mobile */
 @media (max-width: 768px) {
   .formRow {
     flex-direction: column;
   }
 }
-
-/* ========================= */
-/* INPUTS */
-/* ========================= */
 
 .inputBox {
   position: relative;
@@ -71,7 +54,6 @@
   outline: none;
 }
 
-/* Floating label */
 .inputBox .text {
   position: absolute;
   left: 0;
@@ -81,7 +63,6 @@
   pointer-events: none;
 }
 
-/* Active state */
 .inputBox input:focus + .text,
 .inputBox input:not(:placeholder-shown) + .text,
 .inputBox textarea:focus + .text,
@@ -91,7 +72,6 @@
   color: var(--text-secondary);
 }
 
-/* Line animation */
 .inputBox .line {
   position: absolute;
   bottom: 0;
@@ -107,15 +87,10 @@
   width: 100%;
 }
 
-/* Textarea */
 .inputBox.textarea textarea {
   min-height: 120px;
   resize: none;
 }
-
-/* ========================= */
-/* ALERT MESSAGE */
-/* ========================= */
 
 .form-alert {
   text-align: center;
@@ -131,18 +106,10 @@
   color: #ff4d4d;
 }
 
-/* ========================= */
-/* BUTTON */
-/* ========================= */
 .containerForm .btnWarning {
   width: 100%;
   margin-top: 10px;
 }
-
-
-/* ========================= */
-/* HOVER EFFECT (OPTIONAL 🔥) */
-/* ========================= */
 
 .containerForm:hover {
   box-shadow: 0 15px 50px rgba(229, 9, 20, 0.2);

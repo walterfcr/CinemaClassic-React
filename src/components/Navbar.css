@@ -8,7 +8,7 @@
   color: white;
   position: relative;
   top: 0;
-  z-index: 100; 
+  z-index: 100;
 }
 
 .navbar {
@@ -40,7 +40,6 @@
   text-transform: uppercase;
 }
 
-/*hamburguesa*/
 .menu-icon {
   font-size: 28px;
   cursor: pointer;
@@ -61,12 +60,11 @@
   position: relative;
 }
 
-/*enlaces menu principal*/
 .nav-links a,
 .dropdown-toggle,
 .user-menu-toggle {
   font-family: "Poppins", sans-serif;
-  color: var( --text-secondary);
+  color: var(--text-secondary);
   text-decoration: none;
   background: none;
   border: none;
@@ -131,22 +129,22 @@
 .dropdown-menu li a,
 .dropdown-menu li button {
   display: block;
-  width: 100%;              /* 🔑 clave */
+  width: 100%;
   padding: 0.5rem 1rem;
-  color: var( --text-secondary);
+  color: var(--text-secondary);
   text-decoration: none;
-  background: none;         /* 🔑 reset button */
-  border: none;             /* 🔑 reset button */
-  text-align: left;         /* 🔑 igual que link */
+  background: none;
+  border: none;
+  text-align: left;
   cursor: pointer;
-  font-family: "Poppins", sans-serif; /* 🔑 igual */
-  font-size: 16px;          /* 🔑 igual */
-  margin: 0;                /* 🔑 reset */
+  font-family: "Poppins", sans-serif;
+  font-size: 16px;
+  margin: 0;
   transition: background 0.3s ease;
 }
 
 .dropdown-menu li a:hover,
-.dropdown-menu li button:hover{
+.dropdown-menu li button:hover {
   background-color: var(--hover-color) !important;
   color: var(--text-main);
 }
@@ -160,17 +158,13 @@
   margin-left: 5px;
 }
 
-/* Responsive */
-
-
-@media (min-width:767px) and (max-width: 900px){
+@media (min-width: 767px) and (max-width: 900px) {
   .nav-links a,
-.dropdown-toggle {
-  font-size: 14px;
-  padding:0 5px;
+  .dropdown-toggle {
+    font-size: 14px;
+    padding: 0 5px;
+  }
 }
-}
-
 
 @media (max-width: 768px) {
   .menu-icon {
@@ -212,7 +206,6 @@
   }
 }
 
-/* User Menu Styles */
 .user-menu-container {
   position: relative;
 }
@@ -294,7 +287,6 @@
   background: var(--hover-color);
 }
 
-/* Auth Links */
 .auth-links {
   display: flex;
   gap: 0.75rem;
@@ -306,7 +298,9 @@
   padding: 0.5rem 1.2rem !important;
   border-radius: 6px;
   font-weight: 500;
-  transition: background 0.2s, transform 0.1s;
+  transition:
+    background 0.2s,
+    transform 0.1s;
 }
 
 .login-btn:hover {
@@ -314,8 +308,6 @@
   transform: translateY(-1px);
 }
 
-
-/* Auth Loading */
 .auth-loading {
   min-height: 100vh;
   display: flex;
@@ -342,7 +334,6 @@
   }
 }
 
-/* Responsive for user menu */
 @media (max-width: 768px) {
   .user-menu-container {
     width: 100%;
@@ -373,7 +364,6 @@
     text-align: center;
   }
 }
-
 
 @media (max-width: 768px) {
   .nav-links a:hover,

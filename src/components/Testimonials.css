@@ -1,4 +1,3 @@
-/* SECTION */
 .comentarios {
   margin: 80px 0;
   text-align: center;
@@ -10,29 +9,28 @@
   margin-bottom: 40px;
 }
 
-/* CONTAINER */
 .testimonials_container {
   max-width: 1100px;
   margin: 0 auto;
 }
 
-/* CARD */
 .item {
   background: var(--bg-card);
   border-radius: 16px;
   padding: 25px 20px;
   margin: 10px;
 
-  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .item:hover {
   transform: translateY(-6px);
-  box-shadow: 0 20px 40px rgba(0,0,0,0.7);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
 }
 
-/* IMAGE */
 .item img {
   width: 80px !important;
   height: 80px !important;
@@ -40,10 +38,9 @@
   object-fit: cover;
   margin: 0 auto 10px;
 
-  border: 2px solid var(--primary); /* 🔥 red highlight */
+  border: 2px solid var(--primary);
 }
 
-/* NAME */
 .item h3 {
   font-size: 16px;
   font-weight: 500;
@@ -51,7 +48,6 @@
   color: var(--text-main);
 }
 
-/* TEXT */
 .item p {
   font-size: 0.9rem;
   color: var(--text-secondary);
@@ -59,19 +55,17 @@
   line-height: 1.5;
 }
 
-/* STARS */
 .item i {
-  color: var(--highlight); /* 🔥 yellow cinema color */
+  color: var(--highlight);
   margin: 0 2px;
 }
 
-/* DOTS */
 .owl-theme .owl-dots .owl-dot span {
   background: #555;
   transition: all 0.3s ease;
 }
 
 .owl-theme .owl-dots .owl-dot.active span {
-  background: var(--primary); /* 🔥 red */
+  background: var(--primary);
   width: 25px;
 }

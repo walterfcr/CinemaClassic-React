@@ -1,5 +1,3 @@
-
-
 .app-layout {
   min-height: 100vh;
   display: flex;
@@ -11,7 +9,7 @@
 }
 
 .contentWrap {
-  padding: 32px 24px; /* 👈 THIS fixes your issue */
+  padding: 32px 24px;
 }
 
 .btnWarning {
@@ -21,7 +19,7 @@
   color: white !important;
   padding: 10px 20px;
   border-radius: 8px;
-  font-family: 'Poppins', sans-serif;
+  font-family: "Poppins", sans-serif;
   cursor: pointer;
   transition: all 0.3s ease;
 }
@@ -33,17 +31,16 @@
 
 .btnSecondary {
   text-decoration: none !important;
-  background:var(--bg-card);
+  background: var(--bg-card);
   font-weight: 500;
   border: 1px solid #ccc;
   color: white !important;
   padding: 9px 19px;
   border-radius: 8px;
-  font-family: 'Poppins', sans-serif;
+  font-family: "Poppins", sans-serif;
   cursor: pointer;
   transition: all 0.3s ease;
 }
-
 
 .btnSecondary:hover {
   background-color: #5e4d4d;
@@ -60,33 +57,32 @@
   padding: 2rem;
   z-index: 1000;
   border-radius: 12px;
-  box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
 }
 
 .contenedor {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 24px;
-  max-width: 1100px;   
-  margin: 0 auto;  
+  max-width: 1100px;
+  margin: 0 auto;
 }
 
 .contenedorSemnanal {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 24px;
-  max-width: 900px;   
-  margin: 0 auto;  
+  max-width: 900px;
+  margin: 0 auto;
   justify-items: center;
 }
 
-
 #semanales {
-margin:70px auto 20px;
-min-height: 600px;
+  margin: 70px auto 20px;
+  min-height: 600px;
 }
-#semanales h2{
-  margin:75px;
+#semanales h2 {
+  margin: 75px;
   text-align: center;
   font-size: 2rem;
   color: var(--main-color);
@@ -95,7 +91,7 @@ min-height: 600px;
 .tab-section {
   width: 100%;
   margin: 40px auto;
-  background: rgba(255,255,255,0.05);
+  background: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(10px);
   border-radius: 40px;
   padding: 10px;
@@ -108,7 +104,6 @@ min-height: 600px;
   gap: 10px;
   flex-wrap: wrap;
 }
-
 
 .tabs button {
   background: transparent;
@@ -125,7 +120,6 @@ min-height: 600px;
   transition: all 0.25s ease;
 }
 
-
 .tabs button:hover {
   color: #fff !important;
 }
@@ -136,107 +130,96 @@ min-height: 600px;
   box-shadow: 0 0 12px rgba(229, 9, 20, 0.6);
 }
 
-
 @media (max-width: 600px) {
-
   #semanales {
-  margin:70px auto 20px;
-  min-height: auto;
+    margin: 70px auto 20px;
+    min-height: auto;
   }
 
   .tabs {
-  display: flex;
-  justify-content: flex-start;
-  gap: 10px;
+    display: flex;
+    justify-content: flex-start;
+    gap: 10px;
 
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
 
-  padding: 5px 10px;
+    padding: 5px 10px;
   }
 
   .tabs button {
-  flex: 0 0 auto; /* 🔑 prevents shrinking */
-  scroll-snap-align: start;
+    flex: 0 0 auto;
+    scroll-snap-align: start;
 
-  background: transparent;
-  border: none;
-  color: #aaa;
+    background: transparent;
+    border: none;
+    color: #aaa;
 
-  padding: 8px 14px;
-  border-radius: 20px;
+    padding: 8px 14px;
+    border-radius: 20px;
 
-  font-family: "Poppins", sans-serif;
-  font-size: 14px;
-  cursor: pointer;
+    font-family: "Poppins", sans-serif;
+    font-size: 14px;
+    cursor: pointer;
 
-  transition: all 0.25s ease;
+    transition: all 0.25s ease;
+  }
 }
-}
-
 
 .clasicos {
-color: #fff;
+  color: #fff;
 }
 
 .section {
   margin-bottom: 48px;
 }
 
-
-
-
-@media (min-width:1280px) and (max-width: 1366px) {
-
+@media (min-width: 1280px) and (max-width: 1366px) {
   .contentWrap h1 {
     font-size: 2rem !important;
     text-align: center !important;
   }
 }
 
-
-@media (min-width:320px) and (max-width: 375px) {
-
+@media (min-width: 320px) and (max-width: 375px) {
   .contentWrap h1 {
     font-size: 1.8rem !important;
     text-align: center !important;
   }
 }
 
-
 .wrap2 {
-width:60%;
+  width: 60%;
 }
 
-
 .details hr {
-width: 100% !important;
-border: none;
-border-top: 1px solid #868585; /* Add a solid border at the top */
-margin: 10px 0; /* Optional: Adds spacing above and below */
+  width: 100% !important;
+  border: none;
+  border-top: 1px solid #868585;
+  margin: 10px 0;
 }
 
 .info {
-width: 80% !important;
+  width: 80% !important;
 }
 
 .info p {
-margin:0 0 20px;
+  margin: 0 0 20px;
 }
 
 .comentarios h2 {
-color:var(--main-color);
-text-align: center;
-padding-bottom: 50px;
+  color: var(--main-color);
+  text-align: center;
+  padding-bottom: 50px;
 }
 
 .test a {
-margin:0 35px;
+  margin: 0 35px;
 }
 
 .semanales {
   margin: 60px 0;
-  background-image: url('../images/banner-semanales.webp');
+  background-image: url("../images/banner-semanales.webp");
   background-size: cover;
   background-position: center;
   height: 450px;
@@ -246,15 +229,14 @@ margin:0 35px;
   justify-content: center;
 }
 
-/* 🔥 Better overlay (gradient instead of flat dark) */
 .semanales-overlay {
   width: 100%;
   height: 100%;
   background: linear-gradient(
     to right,
-    rgba(0,0,0,0.85),
-    rgba(0,0,0,0.6),
-    rgba(0,0,0,0.85)
+    rgba(0, 0, 0, 0.85),
+    rgba(0, 0, 0, 0.6),
+    rgba(0, 0, 0, 0.85)
   );
   display: flex;
   align-items: center;
@@ -263,11 +245,9 @@ margin:0 35px;
   padding: 2rem;
 }
 
-
-/* Small tag */
 .semanales {
   margin: 60px 0;
-  background-image: url('../images/banner-semanales.webp');
+  background-image: url("../images/banner-semanales.webp");
   background-size: cover;
   background-position: center;
   height: 420px;
@@ -277,15 +257,14 @@ margin:0 35px;
   justify-content: center;
 }
 
-/* 🎬 cinematic overlay */
 .semanales-overlay {
   width: 100%;
   height: 100%;
   background: linear-gradient(
     to right,
-    rgba(0,0,0,0.9),
-    rgba(0,0,0,0.6),
-    rgba(0,0,0,0.9)
+    rgba(0, 0, 0, 0.9),
+    rgba(0, 0, 0, 0.6),
+    rgba(0, 0, 0, 0.9)
   );
   display: flex;
   align-items: center;
@@ -294,17 +273,15 @@ margin:0 35px;
   padding: 2rem;
 }
 
-/* content container */
 .wrap2 {
   max-width: 650px;
   color: white;
   animation: fadeInUp 0.8s ease;
 }
 
-/* small label */
 .semanales-tag {
   display: inline-block;
-  background: rgba(255,255,255,0.1);
+  background: rgba(255, 255, 255, 0.1);
   color: #fff;
   font-size: 0.75rem;
   padding: 4px 12px;
@@ -314,21 +291,18 @@ margin:0 35px;
   text-transform: uppercase;
 }
 
-/* title */
 .semanales h2 {
   font-size: 2.6rem;
   margin-bottom: 1rem;
   font-weight: 700;
 }
 
-/* text */
 .semanales p {
   font-size: 1.05rem;
   line-height: 1.6;
   color: #ddd;
 }
 
-/* subtle animation */
 @keyframes fadeInUp {
   from {
     opacity: 0;
@@ -340,7 +314,6 @@ margin:0 35px;
   }
 }
 
-/* responsive */
 @media (max-width: 768px) {
   .semanales {
     height: auto;
@@ -356,16 +329,13 @@ margin:0 35px;
   }
 }
 
-
 .semanal {
-margin:50px auto;
+  margin: 50px auto;
 }
 
-.semanal a{
-margin:30px 0;
+.semanal a {
+  margin: 30px 0;
 }
-
-
 
 .semanal-banner {
   position: relative;
@@ -394,9 +364,9 @@ margin:30px 0;
 
   background: linear-gradient(
     to bottom,
-    rgba(0,0,0,0.7),
-    rgba(0,0,0,0.5),
-    rgba(0,0,0,0.9)
+    rgba(0, 0, 0, 0.7),
+    rgba(0, 0, 0, 0.5),
+    rgba(0, 0, 0, 0.9)
   );
 
   z-index: 0;
@@ -442,8 +412,6 @@ margin:30px 0;
   }
 }
 
-
-
 .tab-content {
   animation: fadeTab 0.4s ease;
 }
@@ -461,18 +429,18 @@ margin:30px 0;
 
 .movie-card {
   position: relative;
-  /*width: 220px;*/
   overflow: hidden;
   border-radius: 12px;
   cursor: pointer;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .movie-card img {
   width: 100%;
   display: block;
   transition: transform 0.4s ease;
-
 }
 
 .movie-card:hover img {
@@ -482,7 +450,7 @@ margin:30px 0;
 .movie-card:hover {
   transform: scale(1.05);
   transform: translateY(-6px);
-  box-shadow: 0 15px 30px rgba(0,0,0,0.6);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6);
 }
 
 .movie-overlay {
@@ -491,9 +459,9 @@ margin:30px 0;
 
   background: linear-gradient(
     to top,
-    rgba(0,0,0,0.9),
-    rgba(0,0,0,0.5),
-    rgba(0,0,0,0.2)
+    rgba(0, 0, 0, 0.9),
+    rgba(0, 0, 0, 0.5),
+    rgba(0, 0, 0, 0.2)
   );
 
   display: flex;
@@ -549,7 +517,7 @@ margin:30px 0;
 @media (max-width: 768px) {
   .movie-overlay {
     opacity: 1;
-    background: rgba(0,0,0,0.7);
+    background: rgba(0, 0, 0, 0.7);
   }
 
   .movie-overlay h3,
@@ -559,15 +527,12 @@ margin:30px 0;
   }
 }
 
-
-/* Tablet */
 @media (max-width: 1024px) {
   .contenedor {
     grid-template-columns: repeat(3, 1fr);
   }
 }
 
-/* Mobile */
 @media (max-width: 768px) {
   .contenedor {
     grid-template-columns: repeat(2, 1fr);
@@ -578,7 +543,6 @@ margin:30px 0;
   }
 }
 
-/* Small phones */
 @media (max-width: 480px) {
   .contenedor {
     grid-template-columns: 1fr;
@@ -589,22 +553,19 @@ margin:30px 0;
   }
 
   .movie-card img {
-   width: 70%;
-   display:block;
-   margin:30px auto;
- 
+    width: 70%;
+    display: block;
+    margin: 30px auto;
   }
-
 }
-
 
 @media (max-width: 768px) {
   .movie-overlay {
     opacity: 1;
     background: linear-gradient(
       to top,
-      rgba(0,0,0,0.9),
-      rgba(0,0,0,0.4),
+      rgba(0, 0, 0, 0.9),
+      rgba(0, 0, 0, 0.4),
       transparent
     );
   }
@@ -612,6 +573,6 @@ margin:30px 0;
 
 footer {
   background: var(--secondary-color);
-  height:100px;
-  width:100%;
+  height: 100px;
+  width: 100%;
 }
