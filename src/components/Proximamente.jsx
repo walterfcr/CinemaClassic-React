@@ -1,8 +1,8 @@
-import React from 'react';
-import OwlCarousel from "react-owl-carousel";
-import './Proximamente.css';
-import "owl.carousel/dist/assets/owl.carousel.css";
-import "owl.carousel/dist/assets/owl.theme.default.css";
+import React from 'react'
+import OwlCarousel from 'react-owl-carousel'
+import './Proximamente.css'
+import 'owl.carousel/dist/assets/owl.carousel.css'
+import 'owl.carousel/dist/assets/owl.theme.default.css'
 
 const Proximamente = () => {
   const carouselOptions = {
@@ -10,50 +10,51 @@ const Proximamente = () => {
     lazyLoad: true,
     autoplay: true,
     nav: true,
-    navText: ["", ""],
+    navText: ['', ''],
     rewind: true,
     dots: false,
     responsive: {
       0: {
-        items: 1
+        items: 1,
       },
       600: {
-        items: 2
+        items: 2,
       },
       800: {
-        items: 3
+        items: 3,
       },
       1000: {
-        items: 5
-      }
-    }
-  };
+        items: 5,
+      },
+    },
+  }
 
   const movies = [
-    { src: "/images/prox0.webp", title: "Rounders" },
-    { src: "/images/prox1.webp", title: "Fight Club" },
-    { src: "/images/prox2.webp", title: "Rock N Rolla." },
-    { src: "/images/prox3.webp", title: "Close" },
-    { src: "/images/prox4.webp", title: "Spirited Away" },
-    { src: "/images/prox5.webp", title: "SLC Punk" },
-    { src: "/images/prox6.webp", title: "Clerks" },
-    { src: "/images/prox7.webp", title: "Yojimbo" },
-    { src: "/images/prox8.webp", title: "Memento" },
-    { src: "/images/prox9.webp", title: "Shoplifters" },
-    { src: "/images/prox10.webp", title: "Eraserhead" },
-    { src: "/images/prox11.jpg", title: "Awaydays" },
-    { src: "/images/prox12.jpg", title: "The Warriors" },
-    { src: "/images/prox13.jpg", title: "Enter the Void" },
-    { src: "/images/prox14.jpg", title: "Chicuarotes" },
-    { src: "/images/prox15.jpg", title: "Tesis" },
-  ];
+    { src: '/images/prox0.webp', title: 'Rounders' },
+    { src: '/images/prox1.webp', title: 'Fight Club' },
+    { src: '/images/prox2.webp', title: 'Rock N Rolla.' },
+    { src: '/images/prox3.webp', title: 'Close' },
+    { src: '/images/prox4.webp', title: 'Spirited Away' },
+    { src: '/images/prox5.webp', title: 'SLC Punk' },
+    { src: '/images/prox6.webp', title: 'Clerks' },
+    { src: '/images/prox7.webp', title: 'Yojimbo' },
+    { src: '/images/prox8.webp', title: 'Memento' },
+    { src: '/images/prox9.webp', title: 'Shoplifters' },
+    { src: '/images/prox10.webp', title: 'Eraserhead' },
+    { src: '/images/prox11.jpg', title: 'Awaydays' },
+    { src: '/images/prox12.jpg', title: 'The Warriors' },
+    { src: '/images/prox13.jpg', title: 'Enter the Void' },
+    { src: '/images/prox14.jpg', title: 'Chicuarotes' },
+    { src: '/images/prox15.jpg', title: 'Tesis' },
+  ]
 
   return (
     <main>
       <div className="proximamente">
         <h2>Próximas Películas</h2>
         <p>
-          Estas son algunas de las películas que proyectaremos el próximo mes, solicitadas por nuestros clientes
+          Estas son algunas de las películas que proyectaremos el próximo mes,
+          solicitadas por nuestros clientes
         </p>
       </div>
 
@@ -75,7 +76,7 @@ const Proximamente = () => {
         </div>
       </div>
     </main>
-  );
-};
+  )
+}
 
-export default Proximamente;
+export default Proximamente

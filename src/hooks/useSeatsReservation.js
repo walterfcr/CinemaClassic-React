@@ -1,56 +1,57 @@
-import { useState, useEffect } from "react";
-import { reserveSeatsService, releaseSeatsService } from "../services/showtimeService";
+import { useState, useEffect } from 'react'
+import {
+  reserveSeatsService,
+  releaseSeatsService,
+} from '../services/showtimeService'
 
-export const useSeatsReservation = ({
-  movie,
-  form,
-  user
-}) => {
-  const [selectedSeats, setSelectedSeats] = useState([]);
-  const [reserved, setReserved] = useState(false);
+// keep reservation state isolated from the purchase flow
+export const useSeatsReservation = ({ movie, form, user }) => {
+  const [selectedSeats, setSelectedSeats] = useState([])
+  const [reserved, setReserved] = useState(false)
 
-  // 🎟️ reserve
   const reserveSeats = async () => {
+    // prevent seat reservations for unauthenticated users
     if (!user) {
-      throw new Error("NOT_AUTH");
+      throw new Error('NOT_AUTH')
     }
 
+    // reserve selected seats before purchase confirmation
     await reserveSeatsService({
       movie,
       form,
       selectedSeats,
-      user
-    });
+      user,
+    })
 
-    setReserved(true);
-  };
+    setReserved(true)
+  }
 
-  // 🧹 release
   const releaseSeats = async () => {
-    if (!user) return;
+    if (!user) return
 
+    // release seats when user edits selection or leaves the flow
     await releaseSeatsService({
       movie,
       form,
       selectedSeats,
-      user
-    });
+      user,
+    })
 
-    setReserved(false);
-    setSelectedSeats([]);
-  };
+    setReserved(false)
+    setSelectedSeats([])
+  }
 
-  // 🔄 reset when showtime changes
+  // clear stale selections when showtime details change
   useEffect(() => {
-    setSelectedSeats([]);
-    setReserved(false);
-  }, [form.date, form.tanda, form.cinema]);
+    setSelectedSeats([])
+    setReserved(false)
+  }, [form.date, form.tanda, form.cinema])
 
   return {
     selectedSeats,
     setSelectedSeats,
     reserved,
     reserveSeats,
-    releaseSeats
-  };
-};
+    releaseSeats,
+  }
+}

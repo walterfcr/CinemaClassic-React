@@ -1,37 +1,43 @@
-import React from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
-import { AnimatePresence } from 'framer-motion';
-import Navbar from './components/Navbar';
-import ProtectedRoute from './components/ProtectedRoute';
-import Slider from './components/Slider';
-import Content from './components/Content';
-import Footer from './components/Footer';
-import WeeklyPage from './components/WeeklyPage';
-import Contacto from './pages/Contacto';
-import Nosotros from './pages/Nosotros';
-import Dulceria from './pages/Dulceria';
-import MovieDetails from './pages/MovieDetails';
-import BuyTicket from "./pages/BuyTicket";
-import Login from './pages/Login';
-import Register from './pages/Register';
-import MyTickets from './pages/MyTickets';
-import TicketPage from "./pages/TicketPage";
-import './App.css';
+import React from 'react'
+import { Routes, Route, useLocation } from 'react-router-dom'
+import { AnimatePresence } from 'framer-motion'
+import Navbar from './components/Navbar'
+import ProtectedRoute from './components/ProtectedRoute'
+import Slider from './components/Slider'
+import Content from './components/Content'
+import Footer from './components/Footer'
+import WeeklyPage from './components/WeeklyPage'
+import Contacto from './pages/Contacto'
+import Nosotros from './pages/Nosotros'
+import Dulceria from './pages/Dulceria'
+import MovieDetails from './pages/MovieDetails'
+import BuyTicket from './pages/BuyTicket'
+import Login from './pages/Login'
+import Register from './pages/Register'
+import MyTickets from './pages/MyTickets'
+import TicketPage from './pages/TicketPage'
+import './App.css'
 
 function App() {
-  const location = useLocation();
-  const state = location.state;
+  const location = useLocation()
+  const state = location.state
 
-  // backgroundLocation para modal padre
-  const backgroundLocation = state?.backgroundLocation;
+  const backgroundLocation = state?.backgroundLocation
 
   return (
     <>
       <Navbar />
 
-      {/* Main Routes */}
       <Routes location={backgroundLocation || location}>
-        <Route path="/" element={<><Slider /><Content /></>} />
+        <Route
+          path="/"
+          element={
+            <>
+              <Slider />
+              <Content />
+            </>
+          }
+        />
         <Route path="/nosotros" element={<Nosotros />} />
         <Route path="/dulceria" element={<Dulceria />} />
         <Route path="/contacto" element={<Contacto />} />
@@ -39,38 +45,40 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/registro" element={<Register />} />
         <Route path="/ticket/:id" element={<TicketPage />} />
-        <Route path="/mis-boletos" element={
-          <ProtectedRoute>
-            <MyTickets />
-          </ProtectedRoute>
-        } />
+        <Route
+          path="/mis-boletos"
+          element={
+            <ProtectedRoute>
+              <MyTickets />
+            </ProtectedRoute>
+          }
+        />
       </Routes>
 
-      {/* Modales */}
       <AnimatePresence>
-        {/* MovieDetails modal */}
-        {location.pathname.startsWith("/movie/") && (
+        {location.pathname.startsWith('/movie/') && (
           <Routes>
             <Route path="/movie/:id" element={<MovieDetails />} />
           </Routes>
         )}
 
-        {/* BuyTicket modal - Protected */}
-        {location.pathname.startsWith("/buy/") && (
+        {location.pathname.startsWith('/buy/') && (
           <Routes>
-            <Route path="/buy/:id" element={
-              <ProtectedRoute>
-                <BuyTicket />
-              </ProtectedRoute>
-            } />
+            <Route
+              path="/buy/:id"
+              element={
+                <ProtectedRoute>
+                  <BuyTicket />
+                </ProtectedRoute>
+              }
+            />
           </Routes>
         )}
       </AnimatePresence>
 
       <Footer />
     </>
-  );
+  )
 }
 
-
-export default App;
+export default App

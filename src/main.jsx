@@ -1,10 +1,10 @@
-import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
-import { BrowserRouter } from 'react-router-dom';
-import { AuthProvider } from './context/AuthContext';
-import App from './App';
-import './index.css';
-import '@fortawesome/fontawesome-free/css/all.min.css';
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import { BrowserRouter } from 'react-router-dom'
+import { AuthProvider } from './context/AuthContext'
+import App from './App'
+import './index.css'
+import '@fortawesome/fontawesome-free/css/all.min.css'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
@@ -13,5 +13,5 @@ createRoot(document.getElementById('root')).render(
         <App />
       </AuthProvider>
     </BrowserRouter>
-  </StrictMode>
-);
+  </StrictMode>,
+)

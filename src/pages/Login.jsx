@@ -1,50 +1,52 @@
-import { useState } from 'react';
-import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
-import './Login.css';
+import { useState } from 'react'
+import { Link, useNavigate, useLocation } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
+import './Login.css'
 
 export default function Login() {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
-  const [loading, setLoading] = useState(false);
-  
-  const { login } = useAuth();
-  const navigate = useNavigate();
-  const location = useLocation();
-  
-  // Get the page they were trying to visit
-  const from = location.state?.from || '/';
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [error, setError] = useState('')
+  const [loading, setLoading] = useState(false)
+
+  const { login } = useAuth()
+  const navigate = useNavigate()
+  const location = useLocation()
+
+  const from = location.state?.from || '/'
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
-    setError('');
-    
+    e.preventDefault()
+    setError('')
+
     if (!email || !password) {
-      setError('Por favor completa todos los campos');
-      return;
+      setError('Por favor completa todos los campos')
+      return
     }
-    
-    setLoading(true);
-    
+
+    setLoading(true)
+
     try {
-      await login(email, password);
-      navigate(from, { replace: true });
+      await login(email, password)
+      navigate(from, { replace: true })
     } catch (err) {
-      console.error('Login error:', err);
-      if (err.code === 'auth/user-not-found' || err.code === 'auth/wrong-password') {
-        setError('Email o contraseña incorrectos');
+      console.error('Login error:', err)
+      if (
+        err.code === 'auth/user-not-found' ||
+        err.code === 'auth/wrong-password'
+      ) {
+        setError('Email o contraseña incorrectos')
       } else if (err.code === 'auth/invalid-email') {
-        setError('Email inválido');
+        setError('Email inválido')
       } else if (err.code === 'auth/too-many-requests') {
-        setError('Demasiados intentos. Intenta más tarde');
+        setError('Demasiados intentos. Intenta más tarde')
       } else {
-        setError('Error al iniciar sesión. Intenta de nuevo');
+        setError('Error al iniciar sesión. Intenta de nuevo')
       }
     } finally {
-      setLoading(false);
+      setLoading(false)
     }
-  };
+  }
 
   return (
     <div className="auth-page">
@@ -59,7 +61,7 @@ export default function Login() {
 
         <form className="auth-form" onSubmit={handleSubmit}>
           {error && <div className="auth-error">{error}</div>}
-          
+
           <div className="form-group">
             <label htmlFor="email">Correo Electrónico</label>
             <input
@@ -86,7 +88,11 @@ export default function Login() {
             />
           </div>
 
-          <button type="submit" className="auth-btn btnWarning" disabled={loading}>
+          <button
+            type="submit"
+            className="auth-btn btnWarning"
+            disabled={loading}
+          >
             {loading ? (
               <>
                 <span className="spinner"></span>
@@ -108,5 +114,5 @@ export default function Login() {
         </div>
       </div>
     </div>
-  );
+  )
 }
