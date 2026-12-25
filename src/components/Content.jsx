@@ -14,7 +14,7 @@ function Content() {
       'domingo',
       'lunes',
       'martes',
-      'miercoless', 
+      'miercoles', 
       'jueves',
       'viernes',
       'sabado',
